@@ -138,6 +138,8 @@ export default function OutageDetailsPage() {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  // #1174: separate error state for timeline so the retry button can target it
+  const [timelineError, setTimelineError] = useState<string | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -289,8 +291,22 @@ export default function OutageDetailsPage() {
     }
   }
 
+  // #1174: retry fetching the outage (which rebuilds the timeline)
+  async function retryTimeline() {
+    if (!id) return;
+    setTimelineError(null);
+    try {
+      const data = await getOutage(id);
+      setOutage(data);
+    } catch (err) {
+      setTimelineError(getErrorMessage(err));
+    }
+  }
+
   async function handleDelete() {
     if (!id) return;
+    // #1176: confirm before firing the destructive action
+    if (!window.confirm('Delete this outage?')) return;
     setDeleting(true);
     setDeleteError(null);
     try {
@@ -379,6 +395,7 @@ export default function OutageDetailsPage() {
           {!editing && (
             <button
               onClick={startEdit}
+              aria-label="Edit outage"
               className="rounded-md border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
             >
               Edit
@@ -404,6 +421,7 @@ export default function OutageDetailsPage() {
               setShowDeleteConfirm(true);
               setDeleteError(null);
             }}
+            aria-label="Delete outage"
             className="rounded-md border border-red-200 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
           >
             Delete
@@ -738,7 +756,18 @@ export default function OutageDetailsPage() {
             <CardTitle>Outage History</CardTitle>
           </CardHeader>
           <CardContent>
-            {timeline.length === 0 ? (
+            {timelineError ? (
+              <div className="space-y-2">
+                <p className="text-sm text-red-600">{timelineError}</p>
+                <button
+                  type="button"
+                  onClick={() => void retryTimeline()}
+                  className="rounded-md border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  Retry
+                </button>
+              </div>
+            ) : timeline.length === 0 ? (
               <p className="text-sm italic text-muted-foreground">
                 No history events available yet.
               </p>
