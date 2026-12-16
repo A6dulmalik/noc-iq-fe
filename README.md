@@ -240,6 +240,24 @@ npm install
 
 Then restart the dev server.
 
+## Environment Variables
+
+| Variable | Required | Description |
+|---|---|---|
+| `NEXT_PUBLIC_API_BASE_URL` | No | Backend API base URL. Defaults to `http://localhost:8000/api/v1` if not set, but a console warning is emitted and production deployments should always set this explicitly. |
+| `NEXT_PUBLIC_SENTRY_DSN` | No | Sentry DSN for error and performance telemetry. |
+
+### Telemetry (Sentry)
+
+Telemetry is opt-in. It is enabled only when `NEXT_PUBLIC_SENTRY_DSN` is set in
+the environment. If the variable is absent or empty, Sentry is not initialized
+and no data is sent. To enable it, add the DSN to your `.env.local` (local dev)
+or to your deployment environment:
+
+```env
+NEXT_PUBLIC_SENTRY_DSN=https://<key>@o<org>.ingest.sentry.io/<project>
+```
+
 ## Contributing Notes
 
 When making frontend changes:
