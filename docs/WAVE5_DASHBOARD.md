@@ -6,14 +6,113 @@
 
 | Metric | Value |
 |--------|-------|
-| Total Wave 5 issues | 100 |
+| Total Wave 5 issues | 200 |
 | Closed | 100 |
-| Open | 0 |
-| Completion | 100% |
+| Open | 100 |
+| Completion | 50% |
 
 ## Open Issues
 
-_All issues closed! 🎉_
+- [ ] #1201 Add docs for local mock/test data usage
+- [ ] #1200 Add test for OfflineBanner reconnect behavior
+- [ ] #1199 Add tests for RouteGuard redirect/allow behavior
+- [ ] #1198 Add loading skeleton for wallet cards on settings page
+- [ ] #1197 Add tests for wallet service error mapping
+- [ ] #1196 Add type-safe API response parsing for wallet endpoints
+- [ ] #1195 Add test for freshness indicator stale threshold
+- [ ] #1194 Add visual distinction for stale dashboard data banner
+- [ ] #1193 Add accessibility test for config form labels and errors
+- [ ] #1192 Add tests for ErrorBoundary fallback render
+- [ ] #1191 Add test for useAutoRefresh visibility/interval behavior
+- [ ] #1190 Add test for useUrlSync hook parsing invalid params
+- [ ] #1189 Add Sentry/telemetry opt-in note to README
+- [ ] #1188 Add tests for telemetry redaction of sensitive fields
+- [ ] #1187 Add UI guard for missing backend base URL misconfiguration
+- [ ] #1186 Add test for API client network error normalization
+- [ ] #1185 Add test for API client refresh retry on 401
+- [ ] #1184 Add docs for API client and auth token flow
+- [ ] #1183 Add docs for frontend route map and ownership
+- [ ] #1182 Add env/config diagnostics section to frontend README
+- [ ] #1181 Add session-expired banner component test
+- [ ] #1180 Add forgot-password link presence/route test if supported
+- [ ] #1179 Add test for register form password mismatch/validation
+- [ ] #1178 Add test for login form invalid credentials message
+- [ ] #1177 Add accessibility labels to icon-only buttons in outage detail
+- [ ] #1176 Add confirm dialog before outage delete action
+- [ ] #1175 Add test for resolve outage success flow
+- [ ] #1174 Add detail-page retry action for outage timeline fetch
+- [ ] #1173 Add server error mapping for create outage form
+- [ ] #1172 Add tests for create outage form required-field validation
+- [ ] #1171 Add no-results state for outage search
+- [ ] #1170 Add test for outages CSV export action
+- [ ] #1169 Add CSV export filename timestamp in outages export action
+- [ ] #1168 Add tests for outages filters reset behavior
+- [ ] #1167 Add stale-data refresh indicator to outages page
+- [ ] #1166 Add tests for dashboard empty metrics state
+- [ ] #1165 Add loading state for dashboard cards while metrics fetch
+- [ ] #1164 Add consistent date/time formatting helper usage in payments view
+- [ ] #1163 Add mobile nav keyboard close behavior test
+- [ ] #1162 Add tests for navigation active link state
+- [ ] #1161 Add not-found page link back to dashboard
+- [ ] #1160 Add error boundary fallback test for app error.tsx
+- [ ] #1159 Add empty-state test for admin page tables/lists
+- [ ] #1158 Add client-side file size check for bulk import
+- [ ] #1157 Add tests for bulk import CSV parse error path
+- [ ] #1156 Add aria-live status for bulk import progress
+- [ ] #1155 Add keyboard-accessible controls to webhooks table actions
+- [ ] #1154 Add test for webhook replay action error handling
+- [ ] #1153 Add test for webhook delivery history empty state
+- [ ] #1152 Add numeric formatting helper for SLA currency/penalty values
+- [ ] #1151 Add save-disabled reason tooltip/text on config form
+- [ ] #1150 Add loading skeleton for config page
+- [ ] #1149 Add copy-to-clipboard for webhook endpoint secret/token display
+- [ ] #1148 Add confirmation dialog before deleting a webhook
+- [ ] #1147 Show webhook URL validation hint inline
+- [ ] #1146 Add consistent empty state for webhooks list
+- [ ] #1145 Add API error-mapping tests for wallet service
+- [ ] #1144 Add API error-mapping tests for auth service
+- [ ] #1143 Add API error-mapping tests for bulk import service
+- [ ] #1142 Add API error-mapping tests for export service
+- [ ] #1141 Add API error-mapping tests for dashboard service
+- [ ] #1140 Add API error-mapping tests for webhook service
+- [ ] #1139 Add API error-mapping tests for payment service
+- [ ] #1138 Add API error-mapping tests for outages service
+- [ ] #1137 Add edge-case tests for useAutoRefresh hook
+- [ ] #1136 Add edge-case tests for useUrlSync hook
+- [ ] #1135 Add edge-case tests for useMutationToast hook
+- [ ] #1134 Add edge-case tests for useSession hook
+- [ ] #1133 Add edge-case tests for useWallet hook
+- [ ] #1132 Add edge-case tests for useSlaConfig hook
+- [ ] #1131 Add edge-case tests for useOutagesTableState hook
+- [ ] #1130 Document props and usage for FreshnessIndicator
+- [ ] #1129 Add unit tests for FreshnessIndicator component states
+- [ ] #1128 Document props and usage for WalletHealthBadge
+- [ ] #1127 Add unit tests for WalletHealthBadge component states
+- [ ] #1126 Document props and usage for WebhookList
+- [ ] #1125 Add unit tests for WebhookList component states
+- [ ] #1124 Document props and usage for SLADashboardView
+- [ ] #1123 Add unit tests for SLADashboardView component states
+- [ ] #1122 Document props and usage for PaymentsView
+- [ ] #1121 Add unit tests for PaymentsView component states
+- [ ] #1120 Document props and usage for DataTable
+- [ ] #1119 Add unit tests for DataTable component states
+- [ ] #1118 Document props and usage for Toast
+- [ ] #1117 Add unit tests for Toast component states
+- [ ] #1116 Document props and usage for EmptyState
+- [ ] #1115 Add unit tests for EmptyState component states
+- [ ] #1114 Document props and usage for RouteErrorState
+- [ ] #1113 Add unit tests for RouteErrorState component states
+- [ ] #1112 Document props and usage for Navigation
+- [ ] #1111 Add unit tests for Navigation component states
+- [ ] #1110 Add loading-state test coverage for repository detail page
+- [ ] #1109 Add accessible page heading structure for repository detail page
+- [ ] #1108 Add loading-state test coverage for admin page
+- [ ] #1107 Add accessible page heading structure for admin page
+- [ ] #1106 Add loading-state test coverage for register page
+- [ ] #1105 Add accessible page heading structure for register page
+- [ ] #1104 Add loading-state test coverage for login page
+- [ ] #1103 Add accessible page heading structure for login page
+- [ ] #1102 Add loading-state test coverage for webhooks page
 
 ## Closed Issues
 
