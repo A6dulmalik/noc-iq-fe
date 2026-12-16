@@ -253,3 +253,27 @@ When making frontend changes:
 
 - `noc-iq-be` -> backend application
 - `noc-iq-contracts` -> Soroban smart contracts
+
+## Environment & Configuration Diagnostics
+
+Configuration is loaded from `.env.local` (never committed). Copy `.env.example` to get started:
+
+```bash
+cp .env.example .env.local
+```
+
+Inspect the current values at any time:
+
+```bash
+cat .env.local
+```
+
+**Key variables**
+
+| Variable | Required | Purpose | Verify |
+|---|---|---|---|
+| `NEXT_PUBLIC_API_BASE_URL` | Yes | Base URL for all backend API calls (e.g. `http://localhost:8000/api/v1`). Missing or wrong value causes every API call to fail. | `echo $NEXT_PUBLIC_API_BASE_URL` in a running shell, or check the Network tab in DevTools for the request origin. |
+| `NEXT_PUBLIC_FLAG_ADMIN_ERROR_BUDGET` | No | Enables the admin error-budget route and nav link. Set to `true` to activate. | Check `src/lib/flags.ts` for flag evaluation logic. |
+| `NEXT_PUBLIC_OTEL_ENABLED` | No | Turns on route-level OpenTelemetry span instrumentation. Requires a running OTEL collector. | Set to `true` and watch the browser console for span export logs. |
+
+If the app starts but all API requests return network errors, confirm `NEXT_PUBLIC_API_BASE_URL` points to a running backend and that the backend's CORS allow-list includes the frontend origin.
