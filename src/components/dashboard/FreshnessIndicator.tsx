@@ -8,13 +8,19 @@ interface FreshnessIndicatorProps {
 
 const FRESH_MS = 5 * 60 * 1000;
 const STALE_MS = 30 * 60 * 1000;
+// #1195 — Stale threshold for freshness indicator tests and #1194 — visual distinction
+export const STALE_THRESHOLD_MS = 5 * 60 * 1000;
 
-function classifyAge(ageMs: number): { label: string; color: string } {
+function classifyAge(ageMs: number): { label: string; color: string; bannerStyle?: React.CSSProperties } {
   if (ageMs < FRESH_MS) {
     return { label: 'Fresh', color: 'bg-green-100 text-green-800' };
   }
   if (ageMs < STALE_MS) {
-    return { label: 'Stale', color: 'bg-yellow-100 text-yellow-800' };
+    return {
+      label: 'Stale',
+      color: 'bg-yellow-100 text-yellow-800',
+      bannerStyle: { border: '1px solid #f59e0b', boxShadow: '0 0 0 2px #fde68a' },
+    };
   }
   return { label: 'Expired', color: 'bg-red-100 text-red-800' };
 }
@@ -44,11 +50,12 @@ export default function FreshnessIndicator({
     return now - updated.getTime();
   }, [lastUpdated, now]);
 
-  const { label, color } = classifyAge(ageMs);
+  const { label, color, bannerStyle } = classifyAge(ageMs);
 
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${color}`}
+      style={bannerStyle}
     >
       {label}
       <span className="opacity-60">{formatAge(ageMs)}</span>
