@@ -681,25 +681,33 @@ export default function OutagesPageClient({ data, onRefresh }: Props) {
           ) : (
             <EmptyState
               icon={WifiOff}
-              title="No outages to display"
+              title={
+                search || severity || dateFrom || dateTo || assignedToMe === 'true'
+                  ? 'No outages match your search'
+                  : 'No outages to display'
+              }
               description={
                 search
                   ? "Try adjusting your search query to find what you're looking for."
                     : assignedToMe === 'true'
                       ? 'There are no outages assigned to you.'
+                  : severity || dateFrom || dateTo
+                    ? 'No outages match the active filters. Try clearing them to see all results.'
                   : 'All systems are currently operational.'
               }
               action={
-                search
+                search || severity || dateFrom || dateTo || assignedToMe === 'true'
                   ? {
-                      label: 'Clear Search',
-                      onClick: () => setFilters({ search: '' }),
+                      label: 'Clear all filters',
+                      onClick: () =>
+                        setFilters({
+                          search: '',
+                          severity: '',
+                          date_from: '',
+                          date_to: '',
+                          assigned_to_me: '',
+                        }),
                     }
-                    : assignedToMe === 'true'
-                      ? {
-                          label: 'Clear Assigned Filter',
-                          onClick: () => setFilters({ assigned_to_me: '' }),
-                        }
                   : isEmptyDataset
                     ? {
                         label: 'Log an outage',
