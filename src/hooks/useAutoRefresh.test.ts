@@ -73,3 +73,39 @@ describe('useAutoRefresh', () => {
     expect(result.current.refetchInterval).toBe(false);
   });
 });
+
+// #1191 — visibility/interval lifecycle: isTabVisible tracks the full hidden→visible cycle
+describe('useAutoRefresh — visibility/interval lifecycle', () => {
+  afterEach(() => {
+    setVisibility('visible');
+  });
+
+  it('isTabVisible is true initially, false when hidden, and true again when visible', () => {
+    const { result } = renderHook(() => useAutoRefresh(10_000));
+
+    expect(result.current.isTabVisible).toBe(true);
+    expect(result.current.refetchInterval).toBe(10_000);
+
+    act(() => setVisibility('hidden'));
+    expect(result.current.isTabVisible).toBe(false);
+    expect(result.current.refetchInterval).toBe(false);
+
+    act(() => setVisibility('visible'));
+    expect(result.current.isTabVisible).toBe(true);
+    expect(result.current.refetchInterval).toBe(10_000);
+  });
+
+  it('interval value is preserved across a hide/show cycle', () => {
+    const { result } = renderHook(() => useAutoRefresh());
+    act(() => result.current.setIntervalMs(30_000));
+    expect(result.current.intervalMs).toBe(30_000);
+
+    act(() => setVisibility('hidden'));
+    expect(result.current.intervalMs).toBe(30_000); // value kept, polling paused
+    expect(result.current.isPolling).toBe(false);
+
+    act(() => setVisibility('visible'));
+    expect(result.current.intervalMs).toBe(30_000);
+    expect(result.current.isPolling).toBe(true);
+  });
+});

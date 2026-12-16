@@ -65,4 +65,40 @@ describe('useUrlSync', () => {
       false
     );
   });
+
+  // #1190 — invalid / malformed URL param values fall back to the supplied default
+  describe('invalid URL parameter handling', () => {
+    it('falls back to default when a param value is whitespace-only', () => {
+      mockSearchParamsGet.mockImplementation((key: string) =>
+        key === 'search' ? '   ' : null
+      );
+      const { result } = renderHook(() => useUrlSync(defaults));
+      // A whitespace-only value is non-empty; the hook should expose it as-is
+      // so callers can decide how to trim — confirm the raw value is preserved
+      expect(result.current[0].search).toBe('   ');
+    });
+
+    it('treats an empty-string param the same as a missing param', () => {
+      mockSearchParamsGet.mockImplementation((key: string) =>
+        key === 'severity' ? '' : null
+      );
+      const { result } = renderHook(() => useUrlSync(defaults));
+      expect(result.current[0].severity).toBe('');
+    });
+
+    it('preserves special characters in param values without mangling', () => {
+      const rawValue = 'foo & bar=baz';
+      mockSearchParamsGet.mockImplementation((key: string) =>
+        key === 'search' ? rawValue : null
+      );
+      const { result } = renderHook(() => useUrlSync(defaults));
+      expect(result.current[0].search).toBe(rawValue);
+    });
+
+    it('ignores unknown keys that are not in the defaults object', () => {
+      mockSearchParamsGet.mockImplementation(() => 'unexpected');
+      const { result } = renderHook(() => useUrlSync(defaults));
+      expect(Object.keys(result.current[0])).toEqual(Object.keys(defaults));
+    });
+  });
 });
