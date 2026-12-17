@@ -17,6 +17,7 @@ import { WalletReadinessCard } from './components/WalletReadinessCard';
 import { AccountSessionFormCard } from './components/AccountSessionFormCard';
 import { STELLAR_NETWORK_LABEL } from '@/lib/explorer';
 import { RefreshCcw } from 'lucide-react';
+import { SkeletonMetricCard, SkeletonStatus } from '@/components/ui/skeleton';
 
 type AuthUser = {
   id: string;
@@ -180,6 +181,15 @@ export default function SettingsPage() {
       <SessionManagementCard />
 
       <div className="grid gap-4 md:grid-cols-4">
+        {isWalletRefreshing ? (
+          <SkeletonStatus label="Loading wallet cards…" className="contents">
+            <SkeletonMetricCard highlight="blue" />
+            <SkeletonMetricCard highlight="blue" />
+            <SkeletonMetricCard highlight="blue" />
+            <SkeletonMetricCard highlight="blue" />
+          </SkeletonStatus>
+        ) : (
+          <>
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
           <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
             Session
@@ -235,6 +245,8 @@ export default function SettingsPage() {
               : 'No balance data loaded yet'}
           </p>
         </div>
+          </>
+        )}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
