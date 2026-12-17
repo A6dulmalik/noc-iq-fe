@@ -19,6 +19,26 @@ function generateId() {
   return `OUT-${Date.now()}`;
 }
 
+/** Maps backend error codes and messages to user-friendly strings (#1173). */
+function mapServerError(err: unknown): string {
+  const message = err instanceof Error ? err.message : String(err);
+  if (/CONFLICT/i.test(message)) {
+    return 'An outage with this name already exists.';
+  }
+  if (/VALIDATION_ERROR/i.test(message)) {
+    // Backend may embed the field-level detail after a colon
+    const detail = message.split(':')[1]?.trim();
+    return detail ? `Validation error: ${detail}` : 'One or more fields are invalid.';
+  }
+  if (/UNAUTHORIZED|403|401/i.test(message)) {
+    return 'You do not have permission to create an outage.';
+  }
+  if (/NETWORK|fetch/i.test(message)) {
+    return 'Network error — please check your connection and try again.';
+  }
+  return message || 'Failed to create outage.';
+}
+
 const INITIAL_FORM = {
   site_name: '',
   site_id: '',
@@ -102,7 +122,7 @@ export default function NewOutagePage() {
         router.push(`/outages/${outage.id}`);
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to create outage.');
+      setError(mapServerError(err));
     } finally {
       submissionLock.current = false;
     }
