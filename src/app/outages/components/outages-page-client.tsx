@@ -528,6 +528,16 @@ export default function OutagesPageClient({ data, onRefresh }: Props) {
               toast(`Exported ${rowCount} to ${filename}.`, 'success')
             }
           />
+          <button
+            type="button"
+            onClick={() => downloadOutagesCsv(filteredData)}
+            className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            aria-label="Export CSV with timestamp"
+            data-testid="export-csv-btn-timestamp"
+          >
+            <Download className="h-4 w-4" />
+            Export CSV as ${new Date().toISOString().replace(/:/g, '-').replace(\/\..+/, '')}.csv
+          </button>
 
           <button
             type="button"
