@@ -1,50 +1,18 @@
 # Wave 5 Closure Dashboard
 
-> Last updated: 2026-12-16
+> Last updated: 2026-12-17
 
 ## Issue Completion
 
 | Metric | Value |
 |--------|-------|
-| Total Wave 5 issues | 200 |
+| Total Wave 5 issues | 193 |
 | Closed | 100 |
-| Open | 100 |
-| Completion | 50% |
+| Open | 93 |
+| Completion | 52% |
 
 ## Open Issues
 
-- [ ] #1201 Add docs for local mock/test data usage
-- [ ] #1200 Add test for OfflineBanner reconnect behavior
-- [ ] #1199 Add tests for RouteGuard redirect/allow behavior
-- [ ] #1198 Add loading skeleton for wallet cards on settings page
-- [ ] #1197 Add tests for wallet service error mapping
-- [ ] #1196 Add type-safe API response parsing for wallet endpoints
-- [ ] #1195 Add test for freshness indicator stale threshold
-- [ ] #1194 Add visual distinction for stale dashboard data banner
-- [ ] #1193 Add accessibility test for config form labels and errors
-- [ ] #1192 Add tests for ErrorBoundary fallback render
-- [ ] #1191 Add test for useAutoRefresh visibility/interval behavior
-- [ ] #1190 Add test for useUrlSync hook parsing invalid params
-- [ ] #1189 Add Sentry/telemetry opt-in note to README
-- [ ] #1188 Add tests for telemetry redaction of sensitive fields
-- [ ] #1187 Add UI guard for missing backend base URL misconfiguration
-- [ ] #1186 Add test for API client network error normalization
-- [ ] #1185 Add test for API client refresh retry on 401
-- [ ] #1184 Add docs for API client and auth token flow
-- [ ] #1183 Add docs for frontend route map and ownership
-- [ ] #1182 Add env/config diagnostics section to frontend README
-- [ ] #1181 Add session-expired banner component test
-- [ ] #1180 Add forgot-password link presence/route test if supported
-- [ ] #1179 Add test for register form password mismatch/validation
-- [ ] #1178 Add test for login form invalid credentials message
-- [ ] #1177 Add accessibility labels to icon-only buttons in outage detail
-- [ ] #1176 Add confirm dialog before outage delete action
-- [ ] #1175 Add test for resolve outage success flow
-- [ ] #1174 Add detail-page retry action for outage timeline fetch
-- [ ] #1173 Add server error mapping for create outage form
-- [ ] #1172 Add tests for create outage form required-field validation
-- [ ] #1171 Add no-results state for outage search
-- [ ] #1170 Add test for outages CSV export action
 - [ ] #1169 Add CSV export filename timestamp in outages export action
 - [ ] #1168 Add tests for outages filters reset behavior
 - [ ] #1167 Add stale-data refresh indicator to outages page
@@ -113,9 +81,66 @@
 - [ ] #1104 Add loading-state test coverage for login page
 - [ ] #1103 Add accessible page heading structure for login page
 - [ ] #1102 Add loading-state test coverage for webhooks page
+- [ ] #1101 Add accessible page heading structure for webhooks page
+- [ ] #1100 Add loading-state test coverage for settings page
+- [ ] #1099 Add accessible page heading structure for settings page
+- [ ] #1098 Add loading-state test coverage for SLA config page
+- [ ] #1097 Add accessible page heading structure for SLA config page
+- [ ] #1096 Add loading-state test coverage for payments view page
+- [ ] #1095 Add accessible page heading structure for payments view page
+- [ ] #1094 Add loading-state test coverage for new outage form page
+- [ ] #1093 Add accessible page heading structure for new outage form page
+- [ ] #1092 Add loading-state test coverage for outage detail page
+- [ ] #1091 Add accessible page heading structure for outage detail page
+- [ ] #1090 Add loading-state test coverage for outages list page
+- [ ] #1089 Add accessible page heading structure for outages list page
+- [ ] #1088 Add loading-state test coverage for dashboard landing page
+- [ ] #1087 Add accessible page heading structure for dashboard landing page
+- [ ] #1086 Add tests for outages detail not-found state
+- [ ] #1085 Add retry button to outages list error state
+- [ ] #1084 Handle unauthorized API errors with consistent sign-in prompt
+- [ ] #1083 Add page metadata titles for key App Router routes
+- [ ] #1082 Add test for config page save failure feedback
+- [ ] #1081 Add tests for settings page wallet readiness rendering
+- [ ] #1080 Add empty state for payments page when backend returns no records
+- [ ] #1079 Add loading and error states to settings wallet status section
+- [ ] #1078 Expose NEXT_PUBLIC_API_BASE_URL in .env.local.example and docs
+- [ ] #1077 Make API base URL configuration consistent across frontend clients
 
 ## Closed Issues
 
+- [x] #1201 Add docs for local mock/test data usage
+- [x] #1200 Add test for OfflineBanner reconnect behavior
+- [x] #1199 Add tests for RouteGuard redirect/allow behavior
+- [x] #1198 Add loading skeleton for wallet cards on settings page
+- [x] #1197 Add tests for wallet service error mapping
+- [x] #1196 Add type-safe API response parsing for wallet endpoints
+- [x] #1195 Add test for freshness indicator stale threshold
+- [x] #1194 Add visual distinction for stale dashboard data banner
+- [x] #1193 Add accessibility test for config form labels and errors
+- [x] #1192 Add tests for ErrorBoundary fallback render
+- [x] #1191 Add test for useAutoRefresh visibility/interval behavior
+- [x] #1190 Add test for useUrlSync hook parsing invalid params
+- [x] #1189 Add Sentry/telemetry opt-in note to README
+- [x] #1188 Add tests for telemetry redaction of sensitive fields
+- [x] #1187 Add UI guard for missing backend base URL misconfiguration
+- [x] #1186 Add test for API client network error normalization
+- [x] #1185 Add test for API client refresh retry on 401
+- [x] #1184 Add docs for API client and auth token flow
+- [x] #1183 Add docs for frontend route map and ownership
+- [x] #1182 Add env/config diagnostics section to frontend README
+- [x] #1181 Add session-expired banner component test
+- [x] #1180 Add forgot-password link presence/route test if supported
+- [x] #1179 Add test for register form password mismatch/validation
+- [x] #1178 Add test for login form invalid credentials message
+- [x] #1177 Add accessibility labels to icon-only buttons in outage detail
+- [x] #1176 Add confirm dialog before outage delete action
+- [x] #1175 Add test for resolve outage success flow
+- [x] #1174 Add detail-page retry action for outage timeline fetch
+- [x] #1173 Add server error mapping for create outage form
+- [x] #1172 Add tests for create outage form required-field validation
+- [x] #1171 Add no-results state for outage search
+- [x] #1170 Add test for outages CSV export action
 - [x] #1044 Telemetry privacy: apply redaction before buffering offline events
 - [x] #1043 Live delivery stream: resume from the last acknowledged event after reconnect
 - [x] #1042 Contract compatibility: report removed required fields separately from additions
@@ -184,38 +209,6 @@
 - [x] #966 Testing: Add tests for the create outage form validation
 - [x] #965 Testing: Add tests for payments service response mapping
 - [x] #964 Testing: Add unit tests for normalizeApiError status mapping
-- [x] #963 Testing: Add unit tests for outages filter URL synchronization
-- [x] #962 State: Persist the outages page-size preference across sessions
-- [x] #961 Filtering: Validate date-range filters so start is not after end
-- [x] #960 Filtering: Add active filter chips with individual remove actions
-- [x] #959 Search: Add a clear (x) button to the outages search input
-- [x] #958 Search: Debounce the outages search input
-- [x] #957 Performance: Add stable keys to outage list items
-- [x] #956 Performance: Lazy-load the chart library on the dashboard route
-- [x] #955 Performance: Debounce dashboard filter changes
-- [x] #954 Performance: Memoize the outage table row component
-- [x] #953 Responsive: Collapse outages filters into a mobile drawer
-- [x] #952 Responsive: Stack KPI cards vertically on small screens
-- [x] #951 Responsive: Make the outages table header sticky on scroll
-- [x] #950 Responsive: Wrap wide tables in a horizontal scroll container
-- [x] #949 Empty states: Add a 'log an outage' CTA to the outages empty state
-- [x] #948 Error states: Add copy correlation ID action to error cards
-- [x] #947 Error states: Add a friendly message for HTTP 413 responses
-- [x] #946 Loading: Add a skeleton list for the webhooks page
-- [x] #945 Loading: Add a route-level skeleton for the outage detail page
-- [x] #944 Forms: Disable submit while a create/edit request is pending
-- [x] #943 Forms: Trim leading and trailing whitespace on text input blur
-- [x] #942 Forms: Add max-length hint beneath the site name input
-- [x] #941 Accessibility: Add aria-live to asynchronous inline validation errors
-- [x] #940 Accessibility: Add a caption to the payments table
-- [x] #939 Accessibility: Add aria-current to the active pagination page
-- [x] #938 Accessibility: Add an accessible name to the outages search input
-- [x] #937 Accessibility: Announce toast confirmations via the live region
-- [x] #936 Accessibility: Add aria-busy to loading containers
-- [x] #935 Navigation: Add explicit focus-visible styling to nav links
-- [x] #934 Navigation: Add tooltips to collapsed sidebar icon links
-- [x] #933 Bulk Import: Show the detected row count before processing
-- [x] #932 Bulk Import: Add per-row jump-to-error navigation in the validation table
 
 ---
 _Auto-generated by `scripts/update-wave5-dashboard.mjs`. Do not edit manually._
